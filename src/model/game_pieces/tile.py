@@ -66,7 +66,7 @@ class Tile(ITile):
 
             Tile("Storage", False,
                  (Direction.NORTH,),
-                 None, ItemEncounter(None)),
+                 None, ItemEncounter()),
 
             Tile("Evil Temple", False,
                  (Direction.EAST, Direction.WEST),

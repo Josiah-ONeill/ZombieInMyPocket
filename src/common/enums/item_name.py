@@ -1,6 +1,7 @@
 from enum import Enum
 
 class ItemName(Enum):
+    MACHETE = "MACHETE"
     OIL = "Oil"
     GASOLINE = "Gasoline"
     BOARD_WITH_NAILS = "Board With Nails"

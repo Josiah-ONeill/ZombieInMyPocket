@@ -19,7 +19,7 @@ MACHETE_DESCRIPTION = "Add 2 to Attack score."
 GASOLINE_CHAINSAW_USES = 2
 
 
-def get_item(name: ItemName) -> IItem:
+def get_item(name: ItemName) -> IItem | None:
     match name:
         case ItemName.OIL:
             return Oil()
@@ -63,6 +63,7 @@ def get_item(name: ItemName) -> IItem:
                 MACHETE_DESCRIPTION,
                 2
             )
+    return None
 
 
 def combine_items(a: IItem, b: IItem) -> bool:

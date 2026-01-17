@@ -3,7 +3,7 @@ from src.common.interfaces import IItem, IEncounter
 from src.model.game_pieces import GamePieces
 from src.model.game_time.game_time import GameTime
 
-NUMBER_OF_CARDS = 8
+NUMBER_OF_CARDS = 9
 
 class TestDevCards(TestCase):
 

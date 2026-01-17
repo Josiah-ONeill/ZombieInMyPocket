@@ -12,8 +12,8 @@ class GameController:
         self.ui = DummyUI()
         self.game_time = GameTime()
         self.player = Player()
-        self.encounter_context = EncounterContext(self.player)
         self.game_pieces = GamePieces(self.game_time)
+        self.encounter_context = EncounterContext(self.player, self.game_pieces)
         self.the_turn = Turn.create(self.game_pieces, self.player, self, self.game_time, self.encounter_context)
         self.input_callback = None
         self.input_prompt = ""
@@ -73,7 +73,7 @@ class GameController:
         self.ui.display_player_state(
             player_health=self.player.get_health(),
             player_attack=self.player.get_attack_power(),
-            items=[item.name for item in self.player.get_inventory()]
+            items=[str(item.name) for item in self.player.get_inventory()]
         )
 
         self.ui.display_board(self.game_pieces.get_all_tiles())

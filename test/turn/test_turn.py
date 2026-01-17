@@ -16,7 +16,7 @@ class TestTurn(unittest.TestCase):
         self.player = create_autospec(Player())
         self.game_time = create_autospec(GameTime())
         self.game_pieces = create_autospec(GamePieces(self.game_time))
-        self.encounter = create_autospec(EncounterContext(self.player))
+        self.encounter = create_autospec(EncounterContext(self.player, self.game_pieces))
         self.the_turn = Turn.create(
             self.game_pieces,
             self.player,
