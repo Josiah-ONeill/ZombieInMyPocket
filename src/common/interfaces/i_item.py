@@ -71,7 +71,7 @@ class IItem(ABC):
     # def is_single_use(self) -> bool:
     #     pass
 
-    # Changed is_single_use to uses_remaning because the chainsaw
+    # Changed is_single_use to uses_remaining because the chainsaw
     # has multiple uses
     @property
     @abstractmethod

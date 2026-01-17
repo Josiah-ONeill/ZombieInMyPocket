@@ -15,7 +15,7 @@ class TestGameControllerInitialization(unittest.TestCase):
     @patch('src.controller.game_controller.Player')
     @patch('src.controller.game_controller.GamePieces')
     @patch('src.controller.game_controller.Turn')
-    def test_initialization_success(self, MockTurn, MockGamePieces, MockPlayer, MockGameTime, MockGameStatus):
+    def test_initialization_success(self, mock_turn, mock_game_pieces, mock_player, mock_game_time, mock_game_status):
         """Acceptance Criteria (Success):
         Given the game is starting
         When the GameController is initialized
@@ -25,15 +25,15 @@ class TestGameControllerInitialization(unittest.TestCase):
         mock_ui = Mock(spec=IUI)
 
         # Act
-        game_controller = GameController(mock_ui)
+        game_controller = GameController()
 
         # Assert
-        MockGameStatus.assert_called_once()
-        MockGameTime.assert_called_once()
-        MockPlayer.assert_called_once()
-        MockGamePieces.assert_called_once()
-        MockTurn.create.assert_called_once_with(
-            MockGamePieces(), MockPlayer(), mock_ui
+        mock_game_status.assert_called_once()
+        mock_game_time.assert_called_once()
+        mock_player.assert_called_once()
+        mock_game_pieces.assert_called_once()
+        mock_turn.create.assert_called_once_with(
+            mock_game_pieces(), mock_player(), mock_ui
         )
         self.assertIsNotNone(game_controller.game_status)
         self.assertIsNotNone(game_controller.the_turn)

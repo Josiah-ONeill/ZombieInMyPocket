@@ -46,10 +46,8 @@ class TestPlayerInventoryLimit(unittest.TestCase):
         self.player.add_item_to_inventory(mock_item2)
 
         # Act - Try to add third item
-        result = self.player.add_item_to_inventory(mock_item3)
+        self.player.add_item_to_inventory(mock_item3)
 
         # Assert
-        self.assertFalse(result)
-
         self.assertEqual(len(self.player.get_inventory()), 2)
         self.assertNotIn(mock_item3, self.player.get_inventory())

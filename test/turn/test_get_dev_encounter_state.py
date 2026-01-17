@@ -13,7 +13,7 @@ class TestGetDevEncounterState(unittest.TestCase):
         self.the_state.enter()
 
     
-    def test_enterd(self):
+    def test_entered(self):
         self.assertEqual(self.the_state.trigger, Triggers.RUN_ENCOUNTER)
 
 

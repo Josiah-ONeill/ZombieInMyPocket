@@ -3,7 +3,7 @@
 
 ## Testing Strategy
 
-For unit testing the controller it be in isolation. To achive this the @patch decorator is used.
+For unit testing the controller it be in isolation. To achieve this the @patch decorator is used.
 This replaces the controller dependencies with mock objects and means we don't have to rely on the actual implementation of these objects.
 
 ## Test Structure

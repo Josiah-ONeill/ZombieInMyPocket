@@ -1,6 +1,5 @@
 """Places a tile"""
 
-from typing import Any
 from ..state import State, StateNames, ServiceNames, ServiceMethods, Triggers
 
 
@@ -58,16 +57,7 @@ class PlaceTile(State):
                 self.current_tile,
                 self.current_exit
             )
-            #This could become an end less loop....
-
-    def get_input_options(self) -> Any:
-        """Return the available rotations for placing the tile"""
-        return list(Rotation)
-
-    def get_prompt(self) -> str:
-        """Return the prompt for tile placement"""
-        return f"Choose rotation for placing {self.new_tile.get_name() if self.new_tile else ''}"
-
+            #This could become an end less loop?....
 
     def exit(self):
         super().exit()

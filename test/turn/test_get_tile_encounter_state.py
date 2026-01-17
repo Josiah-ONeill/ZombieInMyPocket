@@ -10,7 +10,7 @@ from src.model.game_pieces import Tile
 class TestGetTileEncounterState(unittest.TestCase):
     def setUp(self):
         self.the_turn = create_autospec(TurnFlow)
-        self.the_encouter = create_autospec(IEncounter)
+        self.the_encounter = create_autospec(IEncounter)
         self.the_state = GetTileEncounter()
         self.the_state.context = self.the_turn
 
@@ -19,7 +19,7 @@ class TestGetTileEncounterState(unittest.TestCase):
             False,
             (Direction.WEST, Direction.NORTH, Direction.EAST),
             None,
-            self.the_encouter
+            self.the_encounter
         )
 
         self.tile_without_encounter = self.family_room_tile = Tile(
@@ -32,7 +32,7 @@ class TestGetTileEncounterState(unittest.TestCase):
 
         
     
-    def test_enterd(self):
+    def test_entered(self):
         self.the_state.enter(self.tile_with_encounter)
         self.assertEqual(self.the_state.trigger, Triggers.RUN_ENCOUNTER)
 
@@ -49,7 +49,7 @@ class TestGetTileEncounterState(unittest.TestCase):
         self.assertEqual(the_trigger, Triggers.RUN_ENCOUNTER)
 
         #pass the encounter to the next state
-        self.assertEqual(the_result[0], self.the_encouter)
+        self.assertEqual(the_result[0], self.the_encounter)
 
         #pass the trigger to end the encounter to the next state
         self.assertEqual(the_result[1], Triggers.TILE_ENCOUNTER_END)

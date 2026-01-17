@@ -2,7 +2,8 @@ import unittest
 from unittest.mock import create_autospec
 
 from src.model.game_pieces import GamePieces
-from src.model.game_time.game_time import GameTime
+from src.model.game_time import GameTime
+from src.model.encounters import EncounterContext
 from src.model.turn import Turn
 from src.model.turn.turn_common import Triggers
 from src.controller import GameController
@@ -21,11 +22,13 @@ class TestTurnAdvancement(unittest.TestCase):
         self.player = create_autospec(IPlayer)
         self.game_time = GameTime()
         self.game_pieces = GamePieces(self.game_time)
+        self.encounter_context = EncounterContext(self.player, self.game_pieces)
         self.the_turn = Turn.create(
             self.game_pieces,
             self.player,
             self.user_interface,
-            self.game_time
+            self.game_time,
+            self.encounter_context
         )
         self.the_turn.start_turn()
         self.time_before = self.game_time.get_current_time()

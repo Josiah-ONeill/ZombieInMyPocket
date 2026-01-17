@@ -15,8 +15,8 @@ class TestRunEncounterState(unittest.TestCase):
         self.the_state.context = self.the_turn
         self.the_state.enter(self.the_encounter, Triggers.DEV_ENCOUNTER_END)
 
-
-    def test_enterd(self):
+    #enterd
+    def test_entered(self):
         self.assertTrue(isinstance(self.the_state._encounter, IEncounter))
         self.assertEqual(self.the_state.trigger, Triggers.DEV_ENCOUNTER_END)
 

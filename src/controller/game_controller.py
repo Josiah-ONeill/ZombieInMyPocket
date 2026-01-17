@@ -42,7 +42,14 @@ class GameController:
 
     def get_input_with_callback(self, prompt: str, options: Any,
                               callback: Callable[[Any], None]) -> None:
-        """Get input and call the callback with the result."""
+        """Adapter for new register_callback method."""
+        self.register_callback(prompt, options, callback)
+        # self.input_prompt = prompt
+        # self.input_options = options
+        # self.input_callback = callback
+
+    def register_callback(self, prompt, options, callback: Callable[[Any], None]) -> None:
+        """Register a callback to be executed later."""
         self.input_prompt = prompt
         self.input_options = options
         self.input_callback = callback

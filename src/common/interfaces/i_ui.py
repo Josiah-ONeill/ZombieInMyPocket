@@ -1,5 +1,5 @@
 from typing import Protocol, Any
-from src.common.enums import Rotation, Direction
+from src.common.enums import Rotation
 
 class IUI(Protocol):
     """Interface for the user interface."""

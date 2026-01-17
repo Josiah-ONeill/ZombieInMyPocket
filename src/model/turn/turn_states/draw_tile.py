@@ -1,4 +1,3 @@
-from typing import Any
 from ..state import State, ServiceNames, ServiceMethods, Triggers, StateNames
 
 #from src.common.types import Position
@@ -26,11 +25,3 @@ class DrawTile(State):
 
     def exit(self):
         super().exit()
-
-    def get_input_options(self) -> Any:
-        """No input options needed for drawing tile"""
-        return []
-
-    def get_prompt(self) -> str:
-        """No prompt needed for drawing tile"""
-        return "Drawing a new tile..."

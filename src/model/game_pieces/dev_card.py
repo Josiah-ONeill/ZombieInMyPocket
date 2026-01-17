@@ -20,7 +20,7 @@ class DevCard(IDevCard):
 
     def get_encounter(self, time: int) -> IEncounter:
         assert 9 <= time <= 11, \
-            f"Cannot get an ecounter from dev card at time {time}pm"
+            f"Cannot get an encounter from dev card at time {time}pm"
         return self._encounters[time - 9]
 
     @staticmethod

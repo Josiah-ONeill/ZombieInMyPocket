@@ -5,7 +5,7 @@ class EncounterContext:
     def __init__(self, player: IPlayer, game_pieces: IGamePieces):
         self.__player = player
         self.__game_pieces = game_pieces
-        self.__current_encounter: IEncounter | None = None
+        self.__current_encounter = None
 
     def handle_encounter(self):
         if self.__current_encounter is not None:

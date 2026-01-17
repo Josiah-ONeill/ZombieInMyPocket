@@ -13,12 +13,12 @@ class TestEncounters(unittest.TestCase):
     
 
     @staticmethod
-    def run_encounter(encounter, player, vaule=None):
-        if vaule is not None:
-            the_encunter = encounter(vaule)
+    def run_encounter(encounter, player, value=None):
+        if value is not None:
+            the_encounter = encounter(value)
         else:
-            the_encunter = encounter()
-        the_encunter.handle_encounter(player)
+            the_encounter = encounter()
+        the_encounter.handle_encounter(player)
 
 
     def test_health_happy_day(self):
@@ -27,7 +27,7 @@ class TestEncounters(unittest.TestCase):
 
 
     def test_health_bad_day(self):
-        with self.assertRaises(TypeError) as context:
+        with self.assertRaises(TypeError):
             self.run_encounter(HealthEncounter, self.not_player, 2)
 
     def test_cower_happy_day(self):
@@ -36,7 +36,7 @@ class TestEncounters(unittest.TestCase):
 
 
     def test_cower_bad_day(self):
-        with self.assertRaises(TypeError) as context:
+        with self.assertRaises(TypeError):
             self.run_encounter(CowerEncounter, self.not_player)
 
 
@@ -46,10 +46,10 @@ class TestEncounters(unittest.TestCase):
     
 
     def test_combat_bad_day(self):
-        with self.assertRaises(TypeError) as context:
+        with self.assertRaises(TypeError):
             self.run_encounter(CombatEncounter, self.not_player, 3)
-    
 
+    # noinspection GrazieInspection
     def test_combat_max_damage(self):
         self.player.heal(1) #toatal health = 5
         self.run_encounter(CombatEncounter, self.player, 6)
@@ -68,7 +68,7 @@ class TestEncounters(unittest.TestCase):
     
 
     def test_item_bad_day(self):
-        with self.assertRaises(TypeError) as context:
+        with self.assertRaises(TypeError):
             self.run_encounter(ItemEncounter, self.not_player, get_item(ItemName.GOLF_CLUB))
 
 

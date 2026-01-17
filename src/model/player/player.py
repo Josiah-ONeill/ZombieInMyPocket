@@ -136,6 +136,7 @@ class Player(IPlayer):
         self.__player_impl.set_has_totem(has_totem)
 
 
+# noinspection GrazieInspection
 class _PlayerImplementation:
     """Concrete implementation of player functionality.
     
@@ -248,14 +249,16 @@ class _PlayerImplementation:
         Returns:
             Attack bonus if using a weapon, None for other items
         """
+        attack_bonus = None
         if item in self._inventory:
             if item.type.value == 1:
                 self.heal(item.heal_amount)
             elif item.type.value == 0:
-                return self.attack_power + item.attack_bonus
+                attack_bonus = self.attack_power + item.attack_bonus
 
             if item.uses_remaining == 0:
                 self._inventory.remove(item)
+        return attack_bonus
 
     def add_item_to_inventory(self, item: IItem) -> None:
         """Add an item to the inventory if space is available.

@@ -3,6 +3,7 @@ from src.common import ItemName, ItemType
 from .item import Item
 
 
+# noinspection GrazieInspection
 class Weapon(Item):
     """Use this class for all weapons except chainsaw which has it's own class
     """

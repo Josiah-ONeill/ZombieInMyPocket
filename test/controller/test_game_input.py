@@ -1,5 +1,6 @@
 import unittest
 from unittest.mock import Mock, patch
+
 from src.controller.game_controller import GameController
 from src.common.interfaces.i_ui import IUI
 
@@ -15,13 +16,14 @@ class TestGameInput(unittest.TestCase):
     @patch('src.controller.game_controller.Player')
     @patch('src.controller.game_controller.GamePieces')
     @patch('src.controller.game_controller.Turn')
-    def setUp(self, MockTurn, MockGamePieces, MockPlayer, MockGameTime, MockGameStatus):
+    @patch('src.controller.game_controller.DummyUI')
+    def setUp(self, mock_ui, mock_turn, mock_game_pieces, mock_player, mock_game_time, mock_game_status):
         """Set up the test environment for the GameController tests."""
         self.mock_ui = Mock(spec=IUI)
         self.game_controller = GameController()
-        self.game_controller.ui = self.mock_ui
-        self.game_controller.game_status = MockGameStatus()
-        self.game_controller.the_turn = MockTurn()
+        self.game_controller.ui = mock_ui
+        self.game_controller.game_status = mock_game_status()
+        self.game_controller.the_turn = mock_turn()
 
     def test_handle_input_success(self):
         """Acceptance Criteria (Success):

@@ -1,4 +1,3 @@
-# Modified by David Watts to prevent errors in testing
 
 from src.common import IEncounter, IPlayer, IGamePieces
 from .encounter_context import EncounterContext
@@ -9,7 +8,7 @@ class TotemEncounter(IEncounter):
         self.totem_state = new_totem_available
         self.__local_encounter_context = None
 
-    def handle_encounter(self, player, game_pieces:IGamePieces=None):
+    def handle_encounter(self, player: IPlayer, game_pieces:IGamePieces=None):
         self.__local_encounter_context = EncounterContext(player, game_pieces)
 
         self.run_encounter(self.get_encounter(game_pieces))
@@ -21,7 +20,7 @@ class TotemEncounter(IEncounter):
             print("You won, I think")
         else:
             #in the Temple?
-            player.set_totem(True)
+            player.set_has_totem(True)
 
     @staticmethod
     def get_encounter(game_pieces):
