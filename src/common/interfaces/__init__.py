@@ -18,6 +18,8 @@ from .i_game_status import IGameStatus
 from .i_event import IEvent
 from .i_ui import IUI
 from .i_controller import IController
+from .i_observer import IObserver
+from .i_subject import ISubject
 
 __all__ = [
     'IDevCard',
@@ -33,5 +35,7 @@ __all__ = [
     'IEvent',
     'IUI',
     'IController',
+    'IObserver',
+    'ISubject',
 
 ]
