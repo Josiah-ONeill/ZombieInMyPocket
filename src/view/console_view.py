@@ -1,7 +1,7 @@
 from typing import Any
 from src.common import IUI, Direction, Rotation
 
-class DummyUI(IUI):
+class ConsoleView(IUI):
     
     def __init__(self):
         self.last_prompt = ""

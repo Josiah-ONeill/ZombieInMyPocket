@@ -5,12 +5,12 @@ all player functionality including health, combat, inventory management,
 movement, and item interactions including combinations.
 """
 
-from src.common import Position, IPlayer, IItem
+from src.common import Position, IPlayer, IItem, ISubject
 
 from src.model.item import combine_items
 
 
-class Player(IPlayer):
+class Player(IPlayer, ISubject):
     """Player wrapper class that implements the IPlayer interface.
     
     This class serves as a facade for the internal _PlayerImplementation,
@@ -29,6 +29,7 @@ class Player(IPlayer):
         """
         self.__player_impl = _PlayerImplementation(
             initial_health, initial_position, base_attack_power)
+        super().__init__()
 
     def get_health(self) -> int:
         """Get the player's current health points.
@@ -61,6 +62,7 @@ class Player(IPlayer):
             position: The new Position coordinates for the player
         """
         self.__player_impl.position = position
+        self.notify()
 
     def get_inventory(self) -> list[IItem]:
         """Get a copy of the player's current inventory.
@@ -77,6 +79,7 @@ class Player(IPlayer):
             amount: Number of health points to remove
         """
         self.__player_impl.take_damage(amount)
+        self.notify()
 
     def heal(self, amount: int) -> None:
         """Increase the player's health by the specified amount.
@@ -85,6 +88,7 @@ class Player(IPlayer):
             amount: Number of health points to restore
         """
         self.__player_impl.heal(amount)
+        self.notify()
 
     @property
     def has_totem(self) -> bool:
@@ -110,6 +114,7 @@ class Player(IPlayer):
             item: The item to add to inventory
         """
         self.__player_impl.add_item_to_inventory(item)
+        self.notify()
 
     def remove_item_from_inventory(self, item: IItem) -> None:
         """Remove an item from the player's inventory.
@@ -118,6 +123,7 @@ class Player(IPlayer):
             item: The item to remove from inventory
         """
         self.__player_impl.remove_item_from_inventory(item)
+        self.notify()
 
     def combine_items_from_inventory(self) -> bool:
         """Attempt to combine compatible items in the inventory.
@@ -134,6 +140,7 @@ class Player(IPlayer):
             has_totem: True if player should have the totem, False otherwise
         """
         self.__player_impl.set_has_totem(has_totem)
+        self.notify()
 
 
 # noinspection GrazieInspection

@@ -4,20 +4,18 @@ from typing import Any, Callable
 
 from src.common import MessageCode, IController
 from src.model import GameStatus, GamePieces, GameTime, Player, Turn, EncounterContext
-from src.view import DummyUI
+from src.view import ConsoleView
 
 class GameController(IController):
     def __init__(self):
         self.game_status = GameStatus()
-        self.ui = DummyUI()
+        self.ui = ConsoleView()
         self.game_time = GameTime()
         self.player = Player()
         self.game_pieces = GamePieces(self.game_time)
         self.encounter_context = EncounterContext(self.player, self.game_pieces)
         self.the_turn = Turn.create(self.game_pieces, self.player, self, self.game_time, self.encounter_context)
-        self.input_callback = None
-        self.input_prompt = ""
-        self.input_options = ""
+        self.callbacks = []
 
 
     def begin_game(self):
@@ -29,37 +27,40 @@ class GameController(IController):
         self.the_turn.start_turn()
 
         while not self.game_status.is_game_over:
-            self._process_and_display_messages()
+            self._display_messages()
             self._update_full_state()
-            
-            if self.the_turn.is_waiting_for_callback():
-                self.input_callback(self._get_input())
-            else:
-                 self.the_turn.continue_turn()
+
+            self._process_callbacks()
+
+            if not self.the_turn.is_waiting_for_callback():
+                #Call continue turn if it's not waiting
+                #May be able to remove check
+                self.the_turn.continue_turn()
             #sleep(0.5)
 
         self.the_turn.end_turn()
 
+
     def get_input_with_callback(self, prompt: str, options: Any,
                               callback: Callable[[Any], None]) -> None:
-        """Adapter for new register_callback method."""
+        """
+        Decrepit: use register_callback,
+        this is an adapter for backward compatibility,
+        """
         self.register_callback(prompt, options, callback)
-        # self.input_prompt = prompt
-        # self.input_options = options
-        # self.input_callback = callback
 
     def register_callback(self, prompt, options, callback: Callable[[Any], None]) -> None:
         """Register a callback to be executed later."""
-        self.input_prompt = prompt
-        self.input_options = options
-        self.input_callback = callback
+        self.callbacks.append((prompt, options, callback))
 
-    def _get_input(self):
-        """Uses the view to get input from the user"""
-        return self.ui.get_input(self.input_prompt, self.input_options)
+    def _process_callbacks(self):
+        """Uses the view to get input from the user for each callback."""
+        for prompt, options, callback in self.callbacks:
+            callback(self.ui.get_input(prompt, options))
+        self.callbacks = []
 
 
-    def _process_and_display_messages(self):
+    def _display_messages(self):
         """Helper to get messages from GameStatus and display them."""
         messages = self.game_status.get_messages()
         if messages:

@@ -1,7 +1,7 @@
 from abc import ABC
 from typing import List
 
-from . import IObserver
+from .i_observer import IObserver
 
 
 class ISubject(ABC):
