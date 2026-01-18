@@ -47,7 +47,6 @@ class PlaceTile(State):
             self.trigger = Triggers.MOVE_PLAYER
             self._place_tile()
             self.result = (self.new_tile, )
-            self.exit()
         else:
             #go back to select exit state
             self.trigger = Triggers.SELECT_EXIT
@@ -57,6 +56,7 @@ class PlaceTile(State):
                 self.current_tile,
                 self.current_exit
             )
+        self.exit()
             #This could become an end less loop?....
 
     def exit(self):

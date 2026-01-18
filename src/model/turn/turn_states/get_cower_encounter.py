@@ -2,7 +2,7 @@ from src.common import InputOptions
 
 from src.model.encounters import CowerEncounter
 
-from ..state import State, StateNames, Triggers
+from ..state import State, StateNames, Triggers, ServiceNames, ServiceMethods
 
 class GetCowerEncounter(State):
     def __init__(self, name=StateNames.GET_COWER_ENCOUNTER):
@@ -11,14 +11,20 @@ class GetCowerEncounter(State):
     def enter(self):
         self.trigger = Triggers.RUN_ENCOUNTER
         self.needs_input = True
+        self.get_user_selection()
 
     @staticmethod
     def _get_cower_encounter():
         return CowerEncounter()
 
-    @staticmethod
-    def get_input_options():
-        return [InputOptions.YES, InputOptions.NO]
+
+    def get_user_selection(self):
+        self.use_service(
+        ServiceNames.CONTROLLER,
+        ServiceMethods.GET_INPUT,
+        prompt = f"would you like to cower?",
+        options = [InputOptions.NO, InputOptions.YES],
+        callback = self.get_request_handler())
 
     @staticmethod
     def get_prompt():
