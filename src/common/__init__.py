@@ -27,4 +27,6 @@ __all__ = [
     'GameOverConditions',
     'IEvent',
     'IUI',
+    'IController',
+
 ]

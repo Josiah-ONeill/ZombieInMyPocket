@@ -2,11 +2,11 @@
 #from time import sleep
 from typing import Any, Callable
 
-from src.common import MessageCode
+from src.common import MessageCode, IController
 from src.model import GameStatus, GamePieces, GameTime, Player, Turn, EncounterContext
 from src.view import DummyUI
 
-class GameController:
+class GameController(IController):
     def __init__(self):
         self.game_status = GameStatus()
         self.ui = DummyUI()
