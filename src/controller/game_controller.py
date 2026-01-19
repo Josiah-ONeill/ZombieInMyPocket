@@ -2,20 +2,29 @@
 #from time import sleep
 from typing import Any, Callable
 
-from src.common import MessageCode, IController
+from src.common import MessageCode, IController, IObserver
 from src.model import GameStatus, GamePieces, GameTime, Player, Turn, EncounterContext
 from src.view import ConsoleView
 
-class GameController(IController):
+class GameController(IController, IObserver):
     def __init__(self):
-        self.game_status = GameStatus()
         self.ui = ConsoleView()
         self.game_time = GameTime()
         self.player = Player()
+        self.game_status = GameStatus(self.player, self.game_time)
         self.game_pieces = GamePieces(self.game_time)
         self.encounter_context = EncounterContext(self.player, self.game_pieces)
         self.the_turn = Turn.create(self.game_pieces, self.player, self, self.game_time, self.encounter_context)
         self.callbacks = []
+
+        #Attach subjects
+        self.player.attach(self)
+        self.game_status.attach(self)
+
+
+    def update(self):
+        self._display_messages()
+        self._update_full_state()
 
 
     def begin_game(self):
@@ -27,9 +36,6 @@ class GameController(IController):
         self.the_turn.start_turn()
 
         while not self.game_status.is_game_over:
-            self._display_messages()
-            self._update_full_state()
-
             self._process_callbacks()
 
             if not self.the_turn.is_waiting_for_callback():
@@ -39,6 +45,7 @@ class GameController(IController):
             #sleep(0.5)
 
         self.the_turn.end_turn()
+        self.game_status.reset()
 
 
     def get_input_with_callback(self, prompt: str, options: Any,
@@ -70,14 +77,6 @@ class GameController(IController):
 
     def _update_full_state(self):
         """""Update the game display with current state"""""
-        # active_tile = self.game_pieces.get_tile(self.player.get_position())
-        #
-        # if active_tile:
-        #     self.ui.display_game_state(
-        #         tile=active_tile,
-        #         tile_position=self.game_pieces.get_tile_position(active_tile),
-        #     )
-
         self.ui.display_player_state(
             player_health=self.player.get_health(),
             player_attack=self.player.get_attack_power(),

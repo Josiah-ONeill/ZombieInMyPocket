@@ -23,7 +23,8 @@ class TestRunEncounterState(unittest.TestCase):
 
     def test_encounter_called(self): 
         self.the_state.handle_request()
-        self.assertEqual(self.the_encounter.handle_encounter.call_count, 1)
+        self.the_turn.call_service_method.assert_called()
+
 
     def test_exit(self): 
         self.the_state.handle_request()

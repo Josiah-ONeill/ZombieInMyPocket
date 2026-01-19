@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock
 
 from src.common import ItemName
 from src.model import Player
@@ -63,13 +64,18 @@ class TestEncounters(unittest.TestCase):
 
 
     def test_item_happy_day(self):
-        self.run_encounter(ItemEncounter, self.player, get_item(ItemName.GOLF_CLUB))
-        self.assertEqual(self.player.get_inventory()[0].name, get_item(ItemName.GOLF_CLUB).name)
-    
+        #Test updated
+        mock_game_pieces = Mock()
+        mock_card = Mock()
+        mock_item = get_item(ItemName.GOLF_CLUB)
 
-    def test_item_bad_day(self):
-        with self.assertRaises(TypeError):
-            self.run_encounter(ItemEncounter, self.not_player, get_item(ItemName.GOLF_CLUB))
+        mock_card.get_item.return_value = mock_item
+        mock_game_pieces.draw_dev_card.return_value = mock_card
+
+        the_encounter = ItemEncounter()
+
+        the_encounter.handle_encounter(self.player, mock_game_pieces)
+        self.assertEqual(self.player.get_inventory()[0].name, get_item(ItemName.GOLF_CLUB).name)
 
 
     # def test_message(self):

@@ -29,7 +29,7 @@ class Player(IPlayer, ISubject):
         """
         self.__player_impl = _PlayerImplementation(
             initial_health, initial_position, base_attack_power)
-        super().__init__()
+        ISubject.__init__(self)
 
     def get_health(self) -> int:
         """Get the player's current health points.

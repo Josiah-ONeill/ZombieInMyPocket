@@ -31,7 +31,8 @@ class GetCowerEncounter(State):
         return "Would you like to cower"
 
     def handle_request(self, selected_option):
-        if selected_option == InputOptions.YES.value:
+        print(selected_option)
+        if selected_option == str(InputOptions.YES.value):
             print("starting cower encounter")
             self.result = (
                 self._get_cower_encounter(),

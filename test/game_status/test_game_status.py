@@ -1,12 +1,17 @@
 import unittest
+from unittest.mock import Mock
 from src.model.game_status.game_status import GameStatus
+from src.model.player.player import Player
+from src.model.game_time import GameTime
 from src.common.enums import MessageCode, GameOverConditions
 
 class TestGameStatus(unittest.TestCase):
 
     def setUp(self):
         """Set up a new GameStatus instance before each test."""
-        self.game_status = GameStatus()
+        mock_player = Mock(Player())
+        mock_time = Mock(GameTime())
+        self.game_status = GameStatus(mock_player, mock_time)
 
     def test_initial_state(self):
         """Test that a new instance has the correct default values."""
