@@ -40,9 +40,9 @@ class GameController(IController, IObserver):
 
             if not self.the_turn.is_waiting_for_callback():
                 #Call continue turn if it's not waiting
-                #May be able to remove check
+                #May be able to remove check because
+                #all callbacks *should* be process before this call
                 self.the_turn.continue_turn()
-            #sleep(0.5)
 
         self.the_turn.end_turn()
         self.game_status.reset()
@@ -56,9 +56,11 @@ class GameController(IController, IObserver):
         """
         self.register_callback(prompt, options, callback)
 
+
     def register_callback(self, prompt, options, callback: Callable[[Any], None]) -> None:
         """Register a callback to be executed later."""
         self.callbacks.append((prompt, options, callback))
+
 
     def _process_callbacks(self):
         """Uses the view to get input from the user for each callback."""
