@@ -4,6 +4,7 @@ from src.model.encounters import CowerEncounter
 
 from ..state import State, StateNames, Triggers, ServiceNames, ServiceMethods
 
+
 class GetCowerEncounter(State):
     def __init__(self, name=StateNames.GET_COWER_ENCOUNTER):
         super().__init__(name)
@@ -17,14 +18,14 @@ class GetCowerEncounter(State):
     def _get_cower_encounter():
         return CowerEncounter()
 
-
     def get_user_selection(self):
         self.use_service(
-        ServiceNames.CONTROLLER,
-        ServiceMethods.GET_INPUT,
-        prompt = f"would you like to cower?",
-        options = [InputOptions.NO, InputOptions.YES],
-        callback = self.get_request_handler())
+            ServiceNames.CONTROLLER,
+            ServiceMethods.GET_INPUT,
+            prompt=f"would you like to cower?",
+            options=[InputOptions.NO, InputOptions.YES],
+            callback=self.get_request_handler()
+        )
 
     @staticmethod
     def get_prompt():

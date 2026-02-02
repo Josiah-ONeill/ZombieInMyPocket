@@ -11,13 +11,11 @@ class PlaceTile(State):
         self.current_tile = None
         self.current_exit = None
 
-
     def enter(self, new_tile, new_exit, current_tile, current_exit):
         self.new_tile = new_tile
         self.new_exit = new_exit
         self.current_tile = current_tile
         self.current_exit = current_exit
-
 
     def _place_tile(self):
         self.use_service(
@@ -29,9 +27,8 @@ class PlaceTile(State):
             self.current_exit
         )
 
-
     def _can_place_tile(self):
-        #temp
+        # temp
         # return True #override whilst CAN_PLACE_TILE isn't working
         return self.use_service(
             ServiceNames.GAME_PIECES,
@@ -48,7 +45,7 @@ class PlaceTile(State):
             self._place_tile()
             self.result = (self.new_tile, )
         else:
-            #go back to select exit state
+            # go back to select exit state
             self.trigger = Triggers.SELECT_EXIT
             self.result = (
                 self.new_tile,
@@ -57,7 +54,7 @@ class PlaceTile(State):
                 self.current_exit
             )
         self.exit()
-            #This could become an end less loop?....
+        # This could become an end less loop?....
 
     def exit(self):
         super().exit()

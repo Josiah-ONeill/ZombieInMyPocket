@@ -5,10 +5,9 @@ from ..state import State, StateNames, Triggers, ServiceNames, ServiceMethods
 class GetDevEncounter(State):
     def __init__(self, name=StateNames.GET_DEV_ENCOUNTER):
         super().__init__(name)
-    
+
     def enter(self):
         self.trigger = Triggers.RUN_ENCOUNTER
-
 
     def handle_request(self):
         the_dev_card = self._get_dev_card()
@@ -18,11 +17,9 @@ class GetDevEncounter(State):
         )
         super().handle_request()
 
-
     def exit(self):
         super().exit()
 
-    
     def _get_dev_card(self):
         """Draws a dev card if any remaining"""
         return self.use_service(
@@ -39,5 +36,3 @@ class GetDevEncounter(State):
     def _get_dev_encounter(self, the_dev_card):
         the_time = self._get_game_time()
         return the_dev_card.get_encounter(the_time)
-
-    

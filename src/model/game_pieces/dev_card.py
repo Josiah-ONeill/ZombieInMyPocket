@@ -1,9 +1,13 @@
 from src.common import ItemName, IDevCard, IItem, IEncounter
 
-from src.model.encounters import MessageEncounter, CombatEncounter, ItemEncounter, HealthEncounter
+from src.model.encounters import (
+    MessageEncounter,
+    CombatEncounter,
+    ItemEncounter,
+    HealthEncounter
+)
 
 from ..item import get_item
-
 
 
 class DevCard(IDevCard):

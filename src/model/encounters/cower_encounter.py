@@ -1,5 +1,6 @@
 from src.common import IEncounter, IPlayer
 
+
 class CowerEncounter(IEncounter):
     """Handles Cower Encounter"""
     HEALTH_INCREASE = 3

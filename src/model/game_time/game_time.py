@@ -1,5 +1,6 @@
 from src.common import ITime, ISubject
 
+
 class GameTime(ITime, ISubject):
     """Handles Game Time and validation"""
     START_TIME = 9
@@ -10,15 +11,12 @@ class GameTime(ITime, ISubject):
         self.time = self.START_TIME
         ISubject.__init__(self)
 
-
     def get_current_time(self) -> int:
         return self.time
-
 
     def increase_current_time(self):
         self.time += self.TIME_INCREMENT
         self.notify()
-
 
     def is_time_valid(self) -> bool:
         return True if self.time < self.END_TIME else False

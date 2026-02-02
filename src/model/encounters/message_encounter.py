@@ -1,4 +1,5 @@
-from src.common import IEncounter, IPlayer#, IGameStatus?
+from src.common import IEncounter, IPlayer  # , IGameStatus?
+
 
 class MessageEncounter(IEncounter):
     """Handles Message Encounters"""

@@ -8,12 +8,11 @@ from abc import ABC, abstractmethod
 from src.common.types import Position
 from src.common.enums import Direction
 from .i_dev_card import IDevCard
-from .i_tile import  ITile
+from .i_tile import ITile
 
 
 class IGamePieces(ABC):
     """Abstract interface for managing game pieces and board state.
-    
     Handles the deck management, tile drawing, placement validation,
     and board state tracking for the game.
     """
@@ -30,7 +29,6 @@ class IGamePieces(ABC):
     @abstractmethod
     def draw_dev_card(self) -> IDevCard:
         """Draw the next development card from the deck.
-        
         Returns:
             The next development card to be used
         """
@@ -39,7 +37,6 @@ class IGamePieces(ABC):
     @abstractmethod
     def dev_cards_remaining(self) -> int:
         """Get the number of development cards left in the deck.
-        
         Returns:
             Number of cards remaining
         """
@@ -50,7 +47,6 @@ class IGamePieces(ABC):
         """
         Draws the next indoor or outdoor tile in the deck
         based on indoor status
-
         returns:
             A tile from the indoor or outdoor deck
             None if no tiles are remaining in the deck
@@ -97,14 +93,13 @@ class IGamePieces(ABC):
     def can_place_tile(self, new_tile: ITile, new_exit: Direction,
                        placed_tile: ITile,
                        placed_tile_exit: Direction) -> bool:
-        """Check if a new tile can be placed adjacent to an existing tile.
-        
+        """
+        Check if a new tile can be placed adjacent to an existing tile.
         Args:
             new_tile: The tile to be placed
             new_exit: The exit direction on the new tile
             placed_tile: The existing tile to connect to
             placed_tile_exit: The exit direction on the existing tile
-            
         Returns:
             True if the placement is valid, False otherwise
         """
@@ -113,8 +108,8 @@ class IGamePieces(ABC):
     @abstractmethod
     def place_tile(self, new_tile: ITile, new_exit: Direction,
                    placed_tile: ITile, placed_tile_exit: Direction) -> None:
-        """Place a new tile adjacent to an existing tile on the board.
-        
+        """
+        Place a new tile adjacent to an existing tile on the board.
         Args:
             new_tile: The tile to place
             new_exit: The exit direction on the new tile
@@ -126,12 +121,11 @@ class IGamePieces(ABC):
     @abstractmethod
     def can_move_to_new_tile(self, placed_tile: ITile,
                              placed_tile_exit: Direction) -> bool:
-        """Check if the player can move to a tile through the given exit.
-        
+        """
+        Check if the player can move to a tile through the given exit.
         Args:
             placed_tile: The tile to move from
             placed_tile_exit: The exit direction to use
-            
         Returns:
             True if movement is possible, False otherwise
         """
@@ -139,11 +133,10 @@ class IGamePieces(ABC):
 
     @abstractmethod
     def get_tile(self, position: Position) -> ITile | None:
-        """Get the tile at a specific position on the board.
-
+        """
+        Get the tile at a specific position on the board.
         Args:
             position: The board position to check
-
         Returns:
             The tile at that position, or None if no tile is placed there
         """
@@ -151,8 +144,8 @@ class IGamePieces(ABC):
 
     @abstractmethod
     def is_stuck(self) -> bool:
-        """Check if the player is unable to move due to lack of available tiles.
-        
+        """
+        Check if the player is unable to move due to lack of available tiles.
         Returns:
             True if the player cannot move and no tiles can be drawn
         """
@@ -160,11 +153,10 @@ class IGamePieces(ABC):
 
     @abstractmethod
     def get_tile_position(self, tile: ITile) -> Position:
-        """Get the board position of a specific tile.
-        
+        """
+        Get the board position of a specific tile.
         Args:
             tile: The tile to locate
-            
         Returns:
             The position of the tile on the board
         """

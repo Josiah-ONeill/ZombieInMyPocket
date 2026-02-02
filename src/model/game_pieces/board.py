@@ -2,6 +2,7 @@ from src.common import Position, Direction, Rotation, ITile
 
 type TileDict = dict[Position, ITile]
 
+
 class Board:
 
     def __init__(self) -> None:
@@ -85,8 +86,12 @@ class Board:
             return False
 
         # Make sure another door isn't facing a wall
-        for direction in {Direction.NORTH, Direction.EAST,
-                    Direction.SOUTH, Direction.WEST} - {reversed_dir}:
+        for direction in {
+                             Direction.NORTH,
+                             Direction.EAST,
+                             Direction.SOUTH,
+                             Direction.WEST
+                         } - {reversed_dir}:
             pos = self.get_tile_position(placed_tile)
             pos = self.__move_position(pos, direction)
             if pos in self._all_tiles:

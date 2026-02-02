@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, Callable
 
+
 class IController(ABC):
     @abstractmethod
     def begin_game(self):

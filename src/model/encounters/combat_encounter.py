@@ -1,5 +1,6 @@
 from src.common import IEncounter, IPlayer
 
+
 class CombatEncounter(IEncounter):
     """Handles Combat Encounters"""
     MAX_DAMAGE = 4

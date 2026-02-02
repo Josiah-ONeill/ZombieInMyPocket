@@ -7,7 +7,6 @@ from src.model.turn.turn_flow import TurnFlow
 from src.model.turn.turn_states import *
 
 
-
 class Turn(ITurn):
     """
     Controls the flow of a turn from start to finish by calling on other
@@ -26,7 +25,7 @@ class Turn(ITurn):
     def __init__(self, flow):
         self._flow: TurnFlow = flow
 
-    #make the turn flow object
+    # make the turn flow object
     @classmethod
     def create(
             cls,
@@ -40,11 +39,16 @@ class Turn(ITurn):
         Create and initialize a new turn.
 
         Args:
-            the_game_pieces: The game pieces involved in the turn.
-            the_player: The player object.
-            controller: The user interface to handle input/output.
-            the_game_time: The game time.
-            the_encounter: The encounters that plays find from dev cards and tiles
+            the_game_pieces:
+                The game pieces involved in the turn.
+            the_player:
+                The player object.
+            controller:
+                The user interface to handle input/output.
+            the_game_time:
+                The game time.
+            the_encounter:
+                The encounters that plays find from dev cards and tiles
 
         Returns:
             Turn: An initialized Turn instance with its turn flow set up.
@@ -91,17 +95,28 @@ class Turn(ITurn):
     def _get_turn_states(cls) -> dict[StateNames, Callable[[], Any]]:
         """Get the states used by the turn"""
         return {
-            StateNames.READY:               lambda: Ready(),
-            StateNames.GET_PLAYER_TILE:     lambda: GetPlayerTile(),
-            StateNames.SELECT_EXIT:         lambda: SelectExit(),
-            StateNames.CHECK_NEXT_TILE:     lambda: CheckNextTile(),
-            StateNames.DRAW_TILE:           lambda: DrawTile(),
-            StateNames.PLACE_TILE:          lambda: PlaceTile(),
-            StateNames.MOVE_PLAYER:         lambda: MovePlayer(),
-            StateNames.GET_DEV_ENCOUNTER:   lambda: GetDevEncounter(),
-            StateNames.GET_TILE_ENCOUNTER:  lambda: GetTileEncounter(),
-            StateNames.GET_COWER_ENCOUNTER: lambda: GetCowerEncounter(),
-            StateNames.RUN_ENCOUNTER:       lambda: RunEncounter(),
+            StateNames.READY:
+                lambda: Ready(),
+            StateNames.GET_PLAYER_TILE:
+                lambda: GetPlayerTile(),
+            StateNames.SELECT_EXIT:
+                lambda: SelectExit(),
+            StateNames.CHECK_NEXT_TILE:
+                lambda: CheckNextTile(),
+            StateNames.DRAW_TILE:
+                lambda: DrawTile(),
+            StateNames.PLACE_TILE:
+                lambda: PlaceTile(),
+            StateNames.MOVE_PLAYER:
+                lambda: MovePlayer(),
+            StateNames.GET_DEV_ENCOUNTER:
+                lambda: GetDevEncounter(),
+            StateNames.GET_TILE_ENCOUNTER:
+                lambda: GetTileEncounter(),
+            StateNames.GET_COWER_ENCOUNTER:
+                lambda: GetCowerEncounter(),
+            StateNames.RUN_ENCOUNTER:
+                lambda: RunEncounter(),
 
         }
 
@@ -132,7 +147,7 @@ class Turn(ITurn):
 
         }
 
-    #interface for turn
+    # interface for turn
     def start_turn(self) -> None:
         """
         Start a new turn.
@@ -158,7 +173,8 @@ class Turn(ITurn):
         (check with `is_wait_for_input`). Returns control quickly ish;
         call again if safe to proceed to the next step.
         Automatically starts a new turn after the last step.
-        Use `start_turn` only before the start of first turn or after `end_turn`.
+        Use `start_turn` only before the start of first turn
+        or after `end_turn`.
         """
         if self._flow.is_waiting_for_callback():
             raise RuntimeError("Cannot continue turn while waiting for input.")

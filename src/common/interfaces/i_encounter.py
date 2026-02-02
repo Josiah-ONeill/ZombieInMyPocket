@@ -6,6 +6,7 @@ when the player enters certain tiles or draws development cards.
 
 from abc import ABC, abstractmethod
 
+
 class IEncounter(ABC):
     """Abstract interface for game encounters.
 
@@ -16,7 +17,7 @@ class IEncounter(ABC):
     @abstractmethod
     def handle_encounter(self, player):
         """Execute the encounter with the given player.
-        
+
         Args:
             player: The player object that triggered the encounter
         """

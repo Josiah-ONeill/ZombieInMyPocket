@@ -1,11 +1,13 @@
 from ..state import State, ServiceNames, ServiceMethods, Triggers, StateNames
 
-#from src.common.types import Position
 
 class DrawTile(State):
-    """gets a tile, if with position returns the tile at that position,
-     if no position draws a new tile indoors or outdoors"""
-    def __init__(self, name = StateNames.DRAW_TILE):
+    """
+    gets a tile, if with position returns the tile at that position,
+    if no position draws a new tile indoors or outdoors
+    """
+
+    def __init__(self, name=StateNames.DRAW_TILE):
         super().__init__(name)
         self.args = None
 
@@ -13,10 +15,9 @@ class DrawTile(State):
         self.trigger = Triggers.SELECT_EXIT
         self.args = args
 
-
     def handle_request(self):
         the_new_tile = self.use_service(
-            #todo check indoor/outdoor in service
+            # todo check indoor/outdoor in service
             ServiceNames.GAME_PIECES,
             ServiceMethods.DRAW_TILE,
         )

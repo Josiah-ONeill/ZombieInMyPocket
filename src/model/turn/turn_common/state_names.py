@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class StateNames(Enum):
     READY = "ready"
     GET_PLAYER_TILE = "get_player_tile"

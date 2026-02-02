@@ -1,5 +1,6 @@
 from src.common import IEncounter, IPlayer
 
+
 class HealthEncounter(IEncounter):
     """Handles Health Encounters"""
     def __init__(self, value):

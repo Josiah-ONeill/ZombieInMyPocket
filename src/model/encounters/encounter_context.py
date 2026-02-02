@@ -10,7 +10,10 @@ class EncounterContext:
     def handle_encounter(self):
         if self.__current_encounter is not None:
             try:
-                self.__current_encounter.handle_encounter(self.__player, self.__game_pieces)
+                self.__current_encounter.handle_encounter(
+                    self.__player,
+                    self.__game_pieces
+                )
             except TypeError:
                 self.__current_encounter.handle_encounter(self.__player)
 
