@@ -59,7 +59,7 @@ class TestGamePieces(TestCase):
             second_game_pieces._draw_indoor_tile(),
         )
         self.assertNotEqual(first, second)
-    
+
     def test_outdoor_cards_are_shuffled(self):
         first_game_pieces = GamePieces(GameTime())
         first = (
@@ -74,7 +74,7 @@ class TestGamePieces(TestCase):
             second_game_pieces._draw_outdoor_tile(),
         )
         self.assertNotEqual(first, second)
-    
+
     def test_dev_cards_are_shuffled(self):
         first_game_pieces = GamePieces(GameTime())
         first = (

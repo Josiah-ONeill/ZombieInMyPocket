@@ -7,16 +7,25 @@ from src.model import Player, GameTime, GamePieces, Turn, EncounterContext
 from src.controller import GameController
 
 
-
 class TestTurn(unittest.TestCase):
     """tests for Turn (context and states"""
     def setUp(self):
         """set up a turn to test"""
-        self.user_interface = create_autospec(GameController)
-        self.player = create_autospec(Player())
-        self.game_time = create_autospec(GameTime())
-        self.game_pieces = create_autospec(GamePieces(self.game_time))
-        self.encounter = create_autospec(EncounterContext(self.player, self.game_pieces))
+        self.user_interface = create_autospec(
+            GameController()
+        )
+        self.player = create_autospec(
+            Player()
+        )
+        self.game_time = create_autospec(
+            GameTime()
+        )
+        self.game_pieces = create_autospec(
+            GamePieces(self.game_time)
+        )
+        self.encounter = create_autospec(
+            EncounterContext(self.player, self.game_pieces)
+        )
         self.the_turn = Turn.create(
             self.game_pieces,
             self.player,
@@ -25,15 +34,13 @@ class TestTurn(unittest.TestCase):
             self.encounter
         )
 
-
-    def jump_to_trigger(self, trigger, result = None):
+    def jump_to_trigger(self, trigger, result=None):
         """Jumps the turn to the given trigger"""
         self.the_turn._flow.state_finished(
-            trigger = trigger,
-            result = result
+            trigger=trigger,
+            result=result
         )
         self.the_turn._flow._change_state()
-
 
     def assert_turn_reset(self):
         """
@@ -44,9 +51,10 @@ class TestTurn(unittest.TestCase):
         """
         self.assertIsNone(self.the_turn._flow._current_state)
         self.assertTrue(self.the_turn.is_waiting_for_callback())
-        with self.assertRaisesRegex(RuntimeError, "Cannot continue turn while waiting for input."):
+        with self.assertRaisesRegex(
+                RuntimeError,
+                "Cannot continue turn while waiting for input."):
             self.the_turn.continue_turn()
-
 
     def test_turn_before_start(self):
         """
@@ -56,7 +64,6 @@ class TestTurn(unittest.TestCase):
         """
         self.assert_turn_reset()
 
-
     def test_turn_start(self):
         """
         given:  the turn is ready to start
@@ -64,9 +71,10 @@ class TestTurn(unittest.TestCase):
         Then:   the turn should be in the ready state
         """
         self.the_turn.start_turn()
-        self.assertEqual(self.the_turn._flow._current_state.name.value, 'ready')
+        self.assertEqual(
+            self.the_turn._flow._current_state.name.value,
+            'ready')
         self.assertFalse(self.the_turn.is_waiting_for_callback())
-
 
     def test_continue_turn(self):
         """
@@ -76,14 +84,22 @@ class TestTurn(unittest.TestCase):
         """
         self.the_turn.start_turn()
         self.the_turn.continue_turn()
-        self.assertEqual(self.the_turn._flow._current_state.name.value, 'get_player_tile')
+        self.assertEqual(
+            self.the_turn._flow._current_state.name.value,
+            'get_player_tile'
+        )
 
         self.jump_to_trigger(Triggers.START_ENCOUNTERS)
 
-        self.assertEqual('get_dev_encounter', self.the_turn._flow._current_state.name.value)
+        self.assertEqual(
+            'get_dev_encounter',
+            self.the_turn._flow._current_state.name.value
+        )
         self.the_turn.continue_turn()
-        self.assertEqual('run_encounter', self.the_turn._flow._current_state.name.value)
-
+        self.assertEqual(
+            'run_encounter',
+            self.the_turn._flow._current_state.name.value
+        )
 
     def test_turn_after_end(self):
         """

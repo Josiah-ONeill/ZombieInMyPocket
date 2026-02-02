@@ -5,6 +5,7 @@ from src.model.game_time.game_time import GameTime
 
 NUMBER_OF_CARDS = 9
 
+
 class TestDevCards(TestCase):
 
     def setUp(self) -> None:
@@ -38,7 +39,7 @@ class TestDevCards(TestCase):
     def test_draw_last_card_increases_time(self):
         for _ in range(NUMBER_OF_CARDS):
             self.game_pieces.draw_dev_card()
-        
+
         expected = 9
         actual = self.time.get_current_time()
         self.assertEqual(expected, actual)
@@ -47,7 +48,7 @@ class TestDevCards(TestCase):
         expected = 10
         actual = self.time.get_current_time()
         self.assertEqual(expected, actual)
-    
+
     def test_get_item(self):
         the_card = self.game_pieces.draw_dev_card()
         the_item = the_card.get_item()
@@ -57,5 +58,3 @@ class TestDevCards(TestCase):
         the_card = self.game_pieces.draw_dev_card()
         the_encounter = the_card.get_encounter(9)
         self.assertTrue(isinstance(the_encounter, IEncounter))
-
-

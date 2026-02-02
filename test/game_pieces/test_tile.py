@@ -98,7 +98,7 @@ class TestTile(unittest.TestCase):
         self.patio_tile.set_rotation(Rotation.UPSIDE_DOWN)
         self.assertEqual(self.patio_tile.get_front_door(),
                          Direction.SOUTH)
-    
+
     def test_get_string(self):
         the_string = str(self.patio_tile).lower()
         self.assertTrue(all(

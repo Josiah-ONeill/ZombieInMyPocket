@@ -24,5 +24,6 @@ class TestGameTime(unittest.TestCase):
         expected_state = self.game_time.is_time_valid()
         self.assertEqual(expected_state, False)
 
+
 if __name__ == '__main__':
     unittest.main()

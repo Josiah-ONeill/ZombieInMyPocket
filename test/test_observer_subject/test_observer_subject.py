@@ -22,7 +22,6 @@ class TestObserverSubject(unittest.TestCase):
 
         mock_observer.update.assert_called()
 
-
     def test_subject_detach(self):
         mock_observer = Mock()
         mock_player = Mock()
@@ -36,7 +35,6 @@ class TestObserverSubject(unittest.TestCase):
 
         mock_observer.update.assert_not_called()
 
-
     def test_player_notify_observer_when_changed(self):
         mock_observer = Mock()
 
@@ -47,7 +45,6 @@ class TestObserverSubject(unittest.TestCase):
 
         mock_observer.update.assert_called()
 
-
     def test_time_notify_observer_when_changed(self):
         mock_observer = Mock()
 
@@ -57,7 +54,6 @@ class TestObserverSubject(unittest.TestCase):
         time.increase_current_time()
 
         mock_observer.update.assert_called()
-
 
     def test_player_health_triggers_game_over(self):
         player = Player()

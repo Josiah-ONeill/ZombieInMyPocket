@@ -1,6 +1,7 @@
 import unittest
 from src.model.game_time import GameTime
 
+
 class MidnightGameOver(unittest.TestCase):
     """
     Midnight loss condition is enforced
@@ -23,6 +24,7 @@ class MidnightGameOver(unittest.TestCase):
         self.game_time.increase_current_time()
         expected_state = self.game_time.is_time_valid()
         self.assertEqual(expected_state, False)
+
 
 if __name__ == '__main__':
     unittest.main()

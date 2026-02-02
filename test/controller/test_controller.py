@@ -6,12 +6,12 @@ from unittest.mock import patch, Mock
 from src import GameController
 from src.common.enums import GameOverConditions, MessageCode
 
+
 class TestController(unittest.TestCase):
     """tests for Turn (context and states"""
 
     def setUp(self):
         pass
-
 
     def test_initialization_sets_required_state(self):
         controller = GameController()
@@ -19,7 +19,6 @@ class TestController(unittest.TestCase):
         self.assertIsNotNone(controller.game_pieces)
         self.assertIsNotNone(controller.the_turn)
         self.assertIsNotNone(controller.player)
-
 
     @patch('src.controller.game_controller.ConsoleView')
     def test_display_messages_success(self, mock_console):
@@ -44,7 +43,6 @@ class TestController(unittest.TestCase):
         self.assertEqual(mock_console.display_message.call_count, 2)
         self.assertEqual(controller.game_status.get_messages(), [])
 
-
     @patch('src.controller.game_controller.ConsoleView')
     def test_update_full_state(self, mock_console):
         controller = GameController()
@@ -56,8 +54,6 @@ class TestController(unittest.TestCase):
             player_health=100, player_attack=1, items=[]
         )
         mock_console.display_board.assert_called_once()
-
-
 
     @patch('src.controller.game_controller.ConsoleView')
     def test_register_callback(self, mock_console):
@@ -71,20 +67,23 @@ class TestController(unittest.TestCase):
         mock_console = mock_console.return_value
         mock_callback = Mock()
 
-        #Act
-        controller.register_callback("enter any option", ['1', '2'], mock_callback)
+        # Act
+        controller.register_callback(
+            "enter any option",
+            ['1', '2'],
+            mock_callback
+        )
 
-        #Assert
+        # Assert
         self.assertEqual(1, len(controller.callbacks), )
 
-        #Act
+        # Act
         controller._process_callbacks()
 
-        #Assert
+        # Assert
         mock_console.get_input.assert_any_call("enter any option", ['1', '2'])
         mock_callback.assert_called_once()
         self.assertEqual(0, len(controller.callbacks))
-
 
     @patch('src.controller.game_controller.GameController.run_game')
     def test_begin_game(self, mock_run_game):
@@ -93,9 +92,10 @@ class TestController(unittest.TestCase):
 
         controller.begin_game()
 
-        controller.game_status.post_message.assert_called_once_with(MessageCode.WELCOME)
+        controller.game_status.post_message.assert_called_once_with(
+            MessageCode.WELCOME
+        )
         mock_run_game.assert_called_once()
-
 
     def test_run_game_loop(self):
         controller = GameController()
@@ -112,7 +112,9 @@ class TestController(unittest.TestCase):
         controller._process_callbacks = Mock()
 
         def stop_loop():
-            controller.game_status.trigger_game_over(GameOverConditions.WIN_TOTEM_BURIED)
+            controller.game_status.trigger_game_over(
+                GameOverConditions.WIN_TOTEM_BURIED
+            )
 
         controller._process_callbacks.side_effect = stop_loop
 
