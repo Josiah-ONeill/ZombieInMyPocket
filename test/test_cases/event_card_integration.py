@@ -2,6 +2,7 @@ import unittest
 
 from src.model.game_pieces import DevCard
 
+
 class EventCardIntegration(unittest.TestCase):
     """
     Event Card Integration
@@ -21,6 +22,7 @@ class EventCardIntegration(unittest.TestCase):
     def test_combat_two(self):
         encounter = self.dev_card_two.get_encounter(9)
         self.assertEqual(encounter.zombies, 4)
+
 
 if __name__ == '__main__':
     unittest.main()

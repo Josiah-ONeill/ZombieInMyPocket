@@ -1,3 +1,4 @@
+
 from .types import *
 from .enums import *
 from .interfaces import *
@@ -27,4 +28,8 @@ __all__ = [
     'GameOverConditions',
     'IEvent',
     'IUI',
+    'IController',
+    'IObserver',
+    'ISubject'
+
 ]

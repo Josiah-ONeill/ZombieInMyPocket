@@ -2,6 +2,7 @@ from src.common import ITile, IEncounter, Direction, Rotation
 
 from src.model.encounters import TotemEncounter, ItemEncounter, HealthEncounter
 
+
 class Tile(ITile):
 
     def __init__(self,
@@ -19,7 +20,9 @@ class Tile(ITile):
         self._rotation = Rotation.NONE
 
     def __str__(self):
-        location = f"{"Outdoors" if self._is_outdoors else "Indoors"} in the {self._name}"
+        location = f"{
+            "Outdoors" if self._is_outdoors else "Indoors"
+        } in the {self._name}"
         exits = f"Exits lead {self.get_exits()}"
         front_door = ""
         if self._front_door is not None:
@@ -66,7 +69,7 @@ class Tile(ITile):
 
             Tile("Storage", False,
                  (Direction.NORTH,),
-                 None, ItemEncounter(None)),
+                 None, ItemEncounter()),
 
             Tile("Evil Temple", False,
                  (Direction.EAST, Direction.WEST),

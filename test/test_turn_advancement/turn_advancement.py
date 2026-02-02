@@ -2,7 +2,8 @@ import unittest
 from unittest.mock import create_autospec
 
 from src.model.game_pieces import GamePieces
-from src.model.game_time.game_time import GameTime
+from src.model.game_time import GameTime
+from src.model.encounters import EncounterContext
 from src.model.turn import Turn
 from src.model.turn.turn_common import Triggers
 from src.controller import GameController
@@ -15,21 +16,32 @@ class TestTurnAdvancement(unittest.TestCase):
     When:   a Dev card is dawn
     Then:   time must update according to the rule of Time Passes
     """
+
     def setUp(self):
         """set up a turn to test"""
-        self.user_interface = create_autospec(GameController)
-        self.player = create_autospec(IPlayer)
+        self.user_interface = create_autospec(
+            GameController
+        )
+        self.player = create_autospec(
+            IPlayer
+        )
         self.game_time = GameTime()
-        self.game_pieces = GamePieces(self.game_time)
+        self.game_pieces = GamePieces(
+            self.game_time
+        )
+        self.encounter_context = EncounterContext(
+            self.player,
+            self.game_pieces
+        )
         self.the_turn = Turn.create(
             self.game_pieces,
             self.player,
             self.user_interface,
-            self.game_time
+            self.game_time,
+            self.encounter_context
         )
         self.the_turn.start_turn()
         self.time_before = self.game_time.get_current_time()
-
 
     def jump_to_trigger(self, trigger, result=None):
         """Jumps the turn to the given trigger"""
@@ -45,14 +57,22 @@ class TestTurnAdvancement(unittest.TestCase):
         When:   the first dev card is dawn
         Then:   the time should not be advanced
         """
-        #frist encounter
+        # frist encounter
         self.jump_to_trigger(Triggers.START_ENCOUNTERS)
-        self.assertEqual('get_dev_encounter', self.the_turn._flow._current_state.name.value)
+        self.assertEqual(
+            'get_dev_encounter',
+            self.the_turn._flow._current_state.name.value
+        )
 
         self.the_turn.continue_turn()
-        self.assertEqual('run_encounter', self.the_turn._flow._current_state.name.value)
-        self.assertEqual(self.time_before, self.game_time.get_current_time())
-
+        self.assertEqual(
+            'run_encounter',
+            self.the_turn._flow._current_state.name.value
+        )
+        self.assertEqual(
+            self.time_before,
+            self.game_time.get_current_time()
+        )
 
     def test_time_has_advanced(self):
         """
@@ -66,7 +86,11 @@ class TestTurnAdvancement(unittest.TestCase):
             self.the_turn.continue_turn()
 
         # assert time has advanced
-        self.assertNotEqual(self.time_before, self.game_time.get_current_time())
+        self.assertNotEqual(
+            self.time_before,
+            self.game_time.get_current_time()
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

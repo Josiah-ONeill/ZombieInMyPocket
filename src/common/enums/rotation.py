@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class Rotation(Enum):
     """Rotation of a tile."""
 

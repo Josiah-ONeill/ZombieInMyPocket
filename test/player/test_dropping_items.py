@@ -16,6 +16,7 @@ class TestDroppingItems(unittest.TestCase):
     def setUp(self):
         self.player = Player()
 
+    # noinspection GrazieInspection
     def test_drop_item_success(self):
         """Acceptance Criteria (Success):
         Given the player drops an item

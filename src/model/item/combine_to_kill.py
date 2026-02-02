@@ -11,8 +11,8 @@ class CombineToKill(Item):
 
     def __init__(self, name: ItemName, description: str,
                  combinable_with: list[ItemName],
-                 type: ItemType = ItemType.COMBINE_ONLY) -> None:
-        super().__init__(name, description, type)
+                 item_type: ItemType = ItemType.COMBINE_ONLY) -> None:
+        super().__init__(name, description, item_type)
         self.__has_been_used = False
         self.__combinable_with = combinable_with
 

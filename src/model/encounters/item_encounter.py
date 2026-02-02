@@ -1,12 +1,13 @@
-from src.common import IEncounter, IPlayer
+from src.common import IEncounter, IPlayer, IGamePieces
+
 
 class ItemEncounter(IEncounter):
     """Handles Item Encounters"""
-    def __init__(self, new_item):
-        self.item = new_item
-
-    def handle_encounter(self, player) -> IPlayer:
-        if player is not IPlayer:
+    def handle_encounter(self, player, game_pieces: IGamePieces = None):
+        if not isinstance(player, IPlayer):
             raise TypeError("Health Encounter can only be handled by a Player")
-        player.add_item_to_inventory(self.item)
-        return player
+        if game_pieces is None:
+            raise TypeError("Game pieces cannot be None")
+        player.add_item_to_inventory(
+            game_pieces.draw_dev_card().get_item()
+        )

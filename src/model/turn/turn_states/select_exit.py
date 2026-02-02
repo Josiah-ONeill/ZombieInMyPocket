@@ -7,21 +7,21 @@ from ..state import State, StateNames, Triggers, ServiceNames, ServiceMethods
 
 class SelectExit(State):
     """Ask the user to select an exit from a give tile"""
-    def __init__(self, name = StateNames.SELECT_EXIT):
+
+    def __init__(self, name=StateNames.SELECT_EXIT):
         super().__init__(name)
-        #self.tile_exits = []
-        #self.args = None
+        # self.tile_exits = []
+        # self.args = None
         self._tile = None
         self._other_tile = None
         self._other_exit = None
-
 
     def enter(
             self,
             the_tile: Any,
             exit_mode: Triggers,
-            other_tile = None,
-            other_exit = None
+            other_tile=None,
+            other_exit=None
     ):
 
         self._tile = the_tile
@@ -34,14 +34,12 @@ class SelectExit(State):
 
         self.get_user_selection()
 
-
-    def get_tile_exits (self):
+    def get_tile_exits(self):
         return self._tile.get_exits()
         # self.tile_exits = self.use_service(
         #     ServiceNames.GAME_PIECES,
         #     ServiceMethods.GET_TILE_EXITS,
         #     self.result)
-
 
     def get_user_selection(self):
         tile_exits = self.get_tile_exits()
@@ -49,32 +47,31 @@ class SelectExit(State):
         self.use_service(
             ServiceNames.CONTROLLER,
             ServiceMethods.GET_INPUT,
-            prompt = f"Pick an exit on the {tile_name} tile",
-            options = tile_exits,
-            callback = self.get_request_handler())
-
+            prompt=f"Pick an exit on the {tile_name} tile",
+            options=tile_exits,
+            callback=self.get_request_handler()
+        )
 
     def handle_request(self, selected_exit):
         selected_exit = Direction(int(selected_exit))
 
         if self.trigger == Triggers.NEW_TILE_EXIT:
-            #selected an exit on a tile that is about to be placed
+            # selected an exit on a tile that is about to be placed
             self.result = (
                 self._tile,
                 selected_exit,
                 self._other_tile,
                 self._other_exit
             )
-            #expected next state PLACE_TILE
+            # expected next state PLACE_TILE
         else:
-            #selected an exit on a tile that the player is on
+            # selected an exit on a tile that the player is on
             self.result = (
                 self._tile,
                 selected_exit
             )
-            #expected next state CHECK_NEXT_TILE
+            # expected next state CHECK_NEXT_TILE
         self.exit()
-
 
     def exit(self):
         super().exit()

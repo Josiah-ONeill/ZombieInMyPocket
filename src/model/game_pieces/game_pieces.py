@@ -6,6 +6,7 @@ from .tile import Tile
 from .dev_card import DevCard
 from .board import Board
 
+
 class GamePieces(IGamePieces):
 
     def __init__(self, time: ITime) -> None:
@@ -37,7 +38,6 @@ class GamePieces(IGamePieces):
 
     def dev_cards_remaining(self) -> int:
         return len(self._dev_cards)
-
 
     def draw_tile(self) -> ITile | None:
         the_tile = None
@@ -87,7 +87,7 @@ class GamePieces(IGamePieces):
     def place_tile(self, new_tile: ITile, new_exit: Direction,
                    placed_tile: ITile, placed_tile_exit: Direction) -> None:
         if placed_tile.get_front_door() == placed_tile_exit:
-            #moving outdoors or indoors
+            # moving outdoors or indoors
             self.is_indoors = not self.is_indoors
         self._board.place_tile(new_tile, new_exit, placed_tile,
                                placed_tile_exit)

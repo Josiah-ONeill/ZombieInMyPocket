@@ -1,12 +1,18 @@
 import unittest
+from unittest.mock import Mock
 from src.model.game_status.game_status import GameStatus
+from src.model.player.player import Player
+from src.model.game_time import GameTime
 from src.common.enums import MessageCode, GameOverConditions
+
 
 class TestGameStatus(unittest.TestCase):
 
     def setUp(self):
         """Set up a new GameStatus instance before each test."""
-        self.game_status = GameStatus()
+        mock_player = Mock(Player())
+        mock_time = Mock(GameTime())
+        self.game_status = GameStatus(mock_player, mock_time)
 
     def test_initial_state(self):
         """Test that a new instance has the correct default values."""
@@ -22,7 +28,9 @@ class TestGameStatus(unittest.TestCase):
         self.assertEqual(messages[0], "Current Room Kitchen")
 
     def test_post_message_safe_formatting(self):
-        """Test that posting a message with incorrect arguments fails gracefully."""
+        """
+        Test that posting a message with incorrect arguments fails gracefully.
+        """
         # ROOM_CHANGED requires one argument, but we provide none.
         self.game_status.post_message(MessageCode.ROOM_CHANGED)
         messages = self.game_status.get_messages()
@@ -33,7 +41,10 @@ class TestGameStatus(unittest.TestCase):
         """Test the game over trigger and condition."""
         self.game_status.trigger_game_over(GameOverConditions.LOSE_OUT_OF_TIME)
         self.assertTrue(self.game_status.is_game_over)
-        self.assertEqual(self.game_status.game_over_condition, GameOverConditions.LOSE_OUT_OF_TIME)
+        self.assertEqual(
+            self.game_status.game_over_condition,
+            GameOverConditions.LOSE_OUT_OF_TIME
+        )
 
     def test_message_queue(self):
         """Test that the message queue holds multiple messages in order."""
@@ -68,6 +79,7 @@ class TestGameStatus(unittest.TestCase):
         self.assertFalse(self.game_status.is_game_over)
         self.assertIsNone(self.game_status.game_over_condition)
         self.assertEqual(self.game_status.get_messages(), [])
+
 
 if __name__ == '__main__':
     unittest.main()

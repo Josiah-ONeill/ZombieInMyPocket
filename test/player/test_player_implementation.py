@@ -1,10 +1,11 @@
 import unittest
 from unittest.mock import Mock, patch
+# noinspection PyProtectedMember
 from src.model.player.player import Player, _PlayerImplementation
 from src.common.interfaces.i_item import IItem
 
 
-class Test_PlayerImplementation(unittest.TestCase):
+class TestPlayerImplementation(unittest.TestCase):
     """Test class for _PlayerImplementation internal logic."""
 
     def setUp(self):
@@ -611,11 +612,10 @@ class TestPlayer(unittest.TestCase):
         initial_health = self.player.get_health()
 
         # Act
-        result = self.player.use_item(mock_item)
+        self.player.use_item(mock_item)
 
         # Assert
         self.assertEqual(self.player.get_health(), initial_health + 25)
-        self.assertIsNone(result)
 
     def test_add_item_to_inventory(self):
         """Test adding items to inventory."""

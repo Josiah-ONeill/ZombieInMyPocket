@@ -1,5 +1,6 @@
 from ..state import State, StateNames, Triggers
 
+
 class GetTileEncounter(State):
     def __init__(self, name=StateNames.GET_TILE_ENCOUNTER):
         super().__init__(name)
@@ -19,10 +20,10 @@ class GetTileEncounter(State):
         #     tile = tile
         # )
 
-
     def handle_request(self, *arg, **kwarg):
-        #todo use the get_player_tile state to get the tile the player has moved to
-        #replacing holding the active tile in the context
+        # todo use the get_player_tile state
+        #  to get the tile the player has moved to
+        # replacing holding the active tile in the context
         the_encounter = self.get_tile_encounter(self.tile)
         if the_encounter:
             self.result = (
@@ -33,7 +34,6 @@ class GetTileEncounter(State):
             self.result = None
             self.trigger = Triggers.TILE_ENCOUNTER_END
         super().handle_request()
-
 
     def exit(self):
         super().exit()

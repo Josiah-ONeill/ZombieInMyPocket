@@ -1,5 +1,6 @@
 from typing import Protocol, Any
-from src.common.enums import Rotation, Direction
+from src.common.enums import Rotation
+
 
 class IUI(Protocol):
     """Interface for the user interface."""
@@ -29,7 +30,7 @@ class IUI(Protocol):
     #                           callback: Callable[[Any], None]) -> None:
     #     """Get input and call the callback with the result."""
     #    ...
-    
+
     def _get_rotation_text(self, rotation: Rotation) -> str:
         """Convert rotation enum to readable text"""
         ...

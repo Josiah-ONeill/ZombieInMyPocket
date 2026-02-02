@@ -3,17 +3,17 @@
 
 ## Testing Strategy
 
-For unit testing the controller it be in isolation. To achive this the @patch decorator is used.
+For unit testing the controller it be in isolation. To achieve this the @patch decorator is used.
 This replaces the controller dependencies with mock objects and means we don't have to rely on the actual implementation of these objects.
 
 ## Test Structure
 
 -   **Main Test Runner**: `test/controller/test_controller.py` (imports and runs all controller tests)
 -   **User Story Files**: Individual test files for each area of functionality:
-    -   `test_game_controller_initialization.py`: Covers the initialization of the `GameController`.
-    -   `test_game_flow.py`: Covers the game flow management, including starting the game and processing turns.
-    -   `test_game_display.py`: Covers the display of game state and messages.
-    -   `test_game_input.py`: Covers the handling of user input.
+    -   `test_initialization_sets_required_state`: Covers the initialization of the `GameController`.
+    -   `test_run_game_loop`: Covers the game flow management, including starting the game and processing turns.
+    -   `test_display_messages_success`: Covers the display of game state and messages.
+    -   `test_register_callback`: Covers the handling of user input.
 
 ## Running Tests
 

@@ -9,18 +9,17 @@ from src.common.enums import Direction, Rotation
 from .i_encounter import IEncounter
 
 
-
 class ITile(ABC):
-    """Abstract interface for game tiles.
-    
+    """
+    Abstract interface for game tiles.
     Tiles represent rooms and outdoor areas that the player can explore.
     Each tile has exits, may contain encounters, and can be rotated.
     """
 
     @abstractmethod
     def get_name(self) -> str:
-        """Get the name of this tile.
-        
+        """
+        Get the name of this tile.
         Returns:
             The tile's descriptive name
         """
@@ -28,8 +27,8 @@ class ITile(ABC):
 
     @abstractmethod
     def is_outdoors(self) -> bool:
-        """Check if this tile represents an outdoor area.
-        
+        """
+        Check if this tile represents an outdoor area.
         Returns:
             True if this is an outdoor tile, False for indoor
         """
@@ -37,8 +36,8 @@ class ITile(ABC):
 
     @abstractmethod
     def get_exits(self) -> tuple[Direction, ...]:
-        """Get the exit directions for this tile based on its current rotation.
-        
+        """
+        Get the exit directions for this tile based on its current rotation.
         Returns:
             Tuple of Direction values indicating where exits are located
         """
@@ -46,10 +45,9 @@ class ITile(ABC):
 
     @abstractmethod
     def get_front_door(self) -> Direction | None:
-        """Get the direction to the front door if this tile has one.
-        
+        """
+        Get the direction to the front door if this tile has one.
         Only certain tiles (like patio and dining room) have front doors.
-        
         Returns:
             Direction to the front door, or None if this tile has no front door
         """
@@ -57,8 +55,8 @@ class ITile(ABC):
 
     @abstractmethod
     def get_encounter(self) -> IEncounter | None:
-        """Get the encounter associated with this tile.
-        
+        """
+        Get the encounter associated with this tile.
         Returns:
             The encounter for this tile, or None if no encounter exists
         """
@@ -66,8 +64,8 @@ class ITile(ABC):
 
     @abstractmethod
     def set_rotation(self, rotation: Rotation) -> None:
-        """Set the rotation of this tile.
-        
+        """
+        Set the rotation of this tile.
         Args:
             rotation: The new rotation to apply to the tile
         """

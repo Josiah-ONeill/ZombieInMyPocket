@@ -1,9 +1,13 @@
 from src.common import ItemName, IDevCard, IItem, IEncounter
 
-from src.model.encounters import *
+from src.model.encounters import (
+    MessageEncounter,
+    CombatEncounter,
+    ItemEncounter,
+    HealthEncounter
+)
 
 from ..item import get_item
-
 
 
 class DevCard(IDevCard):
@@ -20,7 +24,7 @@ class DevCard(IDevCard):
 
     def get_encounter(self, time: int) -> IEncounter:
         assert 9 <= time <= 11, \
-            f"Cannot get an ecounter from dev card at time {time}pm"
+            f"Cannot get an encounter from dev card at time {time}pm"
         return self._encounters[time - 9]
 
     @staticmethod
@@ -29,30 +33,30 @@ class DevCard(IDevCard):
             DevCard(
                 get_item(ItemName.OIL),
                 MessageEncounter("You try hard not to wet yourself."),
-                ItemEncounter(None),
+                ItemEncounter(),
                 CombatEncounter(6)
             ),
             DevCard(
                 get_item(ItemName.GASOLINE),
                 CombatEncounter(4),
                 HealthEncounter(-1),
-                ItemEncounter(None)
+                ItemEncounter()
             ),
             DevCard(
                 get_item(ItemName.BOARD_WITH_NAILS),
-                ItemEncounter(None),
+                ItemEncounter(),
                 CombatEncounter(4),
                 HealthEncounter(-1)
             ),
-            # DevCard(
-            #     get_item(ItemName.MACHETE),
-            #     CombatEncounter(4),
-            #     HealthEncounter(-1),
-            #     CombatEncounter(6)
-            # ),
+            DevCard(
+                get_item(ItemName.MACHETE),
+                CombatEncounter(4),
+                HealthEncounter(-1),
+                CombatEncounter(6)
+            ),
             DevCard(
                 get_item(ItemName.GRISLY_FEMUR),
-                ItemEncounter(None),
+                ItemEncounter(),
                 CombatEncounter(5),
                 HealthEncounter(1)
             ),
@@ -71,7 +75,7 @@ class DevCard(IDevCard):
             DevCard(
                 get_item(ItemName.CAN_OF_SODA),
                 HealthEncounter(1),
-                ItemEncounter(None),
+                ItemEncounter(),
                 CombatEncounter(4)
             ),
             DevCard(

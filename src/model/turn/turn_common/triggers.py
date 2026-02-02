@@ -1,6 +1,6 @@
 from enum import Enum
 
-#States and Triggers
+
 class Triggers(Enum):
 
     START_TURN = "start_turn"

@@ -2,6 +2,7 @@ from src.common import Position, Direction, Rotation, ITile
 
 type TileDict = dict[Position, ITile]
 
+
 class Board:
 
     def __init__(self) -> None:
@@ -85,13 +86,17 @@ class Board:
             return False
 
         # Make sure another door isn't facing a wall
-        for dir in {Direction.NORTH, Direction.EAST,
-                    Direction.SOUTH, Direction.WEST} - {reversed_dir}:
+        for direction in {
+                             Direction.NORTH,
+                             Direction.EAST,
+                             Direction.SOUTH,
+                             Direction.WEST
+                         } - {reversed_dir}:
             pos = self.get_tile_position(placed_tile)
-            pos = self.__move_position(pos, dir)
+            pos = self.__move_position(pos, direction)
             if pos in self._all_tiles:
-                exit_a = dir in new_tile.get_exits()
-                exit_b = self.__reverse_direction(dir) in \
+                exit_a = direction in new_tile.get_exits()
+                exit_b = self.__reverse_direction(direction) in \
                     self._all_tiles[pos].get_exits()
                 if exit_a != exit_b:
                     return False
@@ -105,20 +110,21 @@ class Board:
         # Nothing is stopping this tile from being placed
         return True
 
-    def __get_rotation_to_align_door(self, new_exit: Direction,
+    @staticmethod
+    def __get_rotation_to_align_door(new_exit: Direction,
                                      placed_tile_exit: Direction) -> Rotation:
         return Rotation((placed_tile_exit.value + 6 - new_exit.value) % 4)
 
     def get_tile_position(self, tile: ITile) -> Position:
         keys = self._all_tiles.keys()
         values = self._all_tiles.values()
-        return (list(keys)[list(values).index(tile)])
+        return list(keys)[list(values).index(tile)]
 
     def is_stuck(self) -> bool:
         return self._exits_available <= 0
 
+    @staticmethod
     def _direction_from_position(
-            self,
             position_from: Position,
             position_to: Position) -> Direction | None:
         x = position_to[0] - position_from[0]
@@ -136,9 +142,9 @@ class Board:
             return None
 
     @staticmethod
-    def __move_position(pos: Position, dir: Direction) -> Position:
+    def __move_position(pos: Position, direction: Direction) -> Position:
         x, y = pos
-        match dir:
+        match direction:
             case Direction.NORTH:
                 y += 1
             case Direction.EAST:
@@ -147,8 +153,8 @@ class Board:
                 y -= 1
             case Direction.WEST:
                 x -= 1
-        return (x, y)
+        return x, y
 
     @staticmethod
-    def __reverse_direction(dir: Direction) -> Direction:
-        return Direction((dir.value + 2) % 4)
+    def __reverse_direction(direction: Direction) -> Direction:
+        return Direction((direction.value + 2) % 4)

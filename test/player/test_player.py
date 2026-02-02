@@ -10,7 +10,7 @@ from .test_using_items import TestUsingItems
 from .test_dropping_items import TestDroppingItems
 from .test_attack_power_calculation import TestAttackPowerCalculation
 from .test_totem_tracking import TestTotemTracking
-from .test_player_implementation import Test_PlayerImplementation, TestPlayer
+from .test_player_implementation import TestPlayerImplementation, TestPlayer
 
 
 def load_user_story_tests():
@@ -33,7 +33,7 @@ def load_user_story_tests():
     suite.addTests(loader.loadTestsFromTestCase(TestDroppingItems))
     suite.addTests(loader.loadTestsFromTestCase(TestAttackPowerCalculation))
     suite.addTests(loader.loadTestsFromTestCase(TestTotemTracking))
-    suite.addTests(loader.loadTestsFromTestCase(Test_PlayerImplementation))
+    suite.addTests(loader.loadTestsFromTestCase(TestPlayerImplementation))
     suite.addTests(loader.loadTestsFromTestCase(TestPlayer))
 
     return suite

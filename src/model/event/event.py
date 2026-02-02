@@ -3,6 +3,7 @@ from src.common import IEvent
 
 T = TypeVar('T')
 
+
 class Event(IEvent[T]):
 
     def __init__(self) -> None:

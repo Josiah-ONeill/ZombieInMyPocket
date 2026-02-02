@@ -1,5 +1,5 @@
-from .dummy_ui import DummyUI
+from .console_view import ConsoleView
 
 __all__ = [
-    'DummyUI'
+    'ConsoleView'
 ]

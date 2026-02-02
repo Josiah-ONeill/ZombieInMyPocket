@@ -1,14 +1,15 @@
 from enum import Enum
 
-#Change the name of service methods here
+
+# Change the name of service methods here
 class ServiceMethods(Enum):
     """the names of the methods that states need to call from services"""
-    #for player
+    # for player
     GET_POSITION = "get_position"
     SET_POSITION = "set_position"
-    #for controller
+    # for controller
     GET_INPUT = "get_input_with_callback"
-    #for GamePieces
+    # for GamePieces
     GET_TILE_EXITS = "get_tile_exits"
     GET_TILE = "get_tile"
     DRAW_TILE = "draw_tile"
@@ -19,5 +20,8 @@ class ServiceMethods(Enum):
     GET_TILE_POSITION = "get_tile_position"
     DRAW_DEV_CARD = "draw_dev_card"
     GET_ENCOUNTER = "get_encounter"
+    # for Encounter
+    HANDLE_ENCOUNTER = "handle_encounter"
+    SET_ENCOUNTER = "set_encounter"
     # for GameTime
     GET_CURRENT_TIME = "get_current_time"
